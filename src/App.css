@@ -1,0 +1,242 @@
+/* 🌼 Background with image */
+body {
+  margin: 0;
+  font-family: "Comic Sans MS", "Poppins", cursive;
+
+  background: url("https://i.pinimg.com/736x/e0/4c/2c/e04c2c64127462fad5a5a4243648f3d2.jpg") no-repeat center center fixed;
+  background-size: cover;
+  position: relative;
+}
+
+/* 🌼 Soft butter-yellow overlay (keeps text readable) */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 243, 176, 0.6); /* butter yellow overlay */
+  z-index: -1;
+}
+
+/* Layout */
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* 🟡 Sidebar */
+.sidebar {
+  width: 250px;
+  background: #e1ad01; /* mustard yellow */
+  padding: 20px;
+  color: black;
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* List items */
+.list-item {
+  padding: 10px;
+  margin-bottom: 10px;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  border-radius: 10px;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.list-item:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.list-item.active {
+  background: white;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  text-align: center;
+  padding: 40px;
+  position: relative;
+}
+
+/* Heading */
+.main h1 {
+  font-weight: 700;
+}
+
+/* Tasks */
+.task {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 12px;
+  margin: 12px auto;
+  width: 50%;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+}
+
+/* Buttons */
+.actions button {
+  margin-left: 10px;
+  padding: 6px 10px;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+/* Edit */
+.actions button:first-child {
+  background: #87ceeb;
+}
+
+.actions button:first-child:hover {
+  background: #5bbde6;
+}
+
+/* Delete */
+.actions button:last-child {
+  background: #ff6b6b;
+}
+
+.actions button:last-child:hover {
+  background: #e05555;
+}
+
+/* ➕ Add button */
+.add-btn {
+  position: fixed;
+  bottom: 25px;
+  left: 60%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  padding: 16px 22px;
+  border-radius: 50%;
+  border: none;
+  background: #87ceeb;
+  color: black;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: bold;
+}
+
+.add-btn:hover {
+  background: #5bbde6;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modal box */
+.modal-box {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  animation: pop 0.25s ease;
+}
+
+/* Input */
+.modal-box input {
+  padding: 10px;
+  width: 220px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-family: inherit;
+}
+
+/* Animation */
+@keyframes pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+/* 🎀 Cute New List button */
+.new-list-btn {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  background: #fff8dc; /* soft cream */
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 0 #d4a017; /* cute pressed effect */
+}
+
+.new-list-btn:hover {
+  background: #ffe9a3;
+  transform: translateY(-2px);
+}
+
+.new-list-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #d4a017;
+}
+
+/* 💬 Helper text */
+.helper-text {
+  position: absolute;
+  bottom: 15px;
+  left: 20px;
+  right: 20px;
+  font-size: 12px;
+  opacity: 0.8;
+  line-height: 1.4;
+}
+/* ⚠️ Warning bubble */
+.warning-bubble {
+  position: fixed;
+  bottom: 80px;
+  left: 60%;
+  transform: translateX(-50%);
+  background: #fff8dc;
+  padding: 10px 15px;
+  border-radius: 12px;
+  font-size: 14px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  animation: fadeInOut 2s ease;
+}
+
+/* Animation */
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
